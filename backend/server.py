@@ -388,7 +388,11 @@ async def log_symptoms(symptom: SymptomLogCreate, user_id: str = Depends(get_cur
         symptom_dict["time"] = datetime.utcnow()
     
     symptom_obj = SymptomLog(user_id=user_id, **symptom_dict)
-    await db.symptom_logs.insert_one(symptom_obj.dict())
+    symptom_dict_db = symptom_obj.dict()
+    # Convert date to string for MongoDB serialization
+    if isinstance(symptom_dict_db.get('date'), date):
+        symptom_dict_db['date'] = symptom_dict_db['date'].isoformat()
+    await db.symptom_logs.insert_one(symptom_dict_db)
     
     return symptom_obj
 
