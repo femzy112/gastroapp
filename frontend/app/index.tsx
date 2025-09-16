@@ -49,7 +49,7 @@ export default function Index() {
   const [dashboardStats, setDashboardStats] = useState<DashboardStats>({
     todayMeals: 0,
     weeklyAverage: 0,
-    symptomFreedays: 0,
+    symptomFreeDays: 0,
   });
   const [loading, setLoading] = useState(true);
 
@@ -77,12 +77,12 @@ export default function Index() {
           );
           setTodayRecommendations(todayMeals);
           
-          // Update stats
-          setDashboardStats({
-            todayMeals: todayMeals.length,
-            weeklyAverage: Math.round(meals.length / 7),
-            symptomFreeDay: 5, // Placeholder
-          });
+// Update stats
+      setDashboardStats({
+        todayMeals: todayMeals.length,
+        weeklyAverage: Math.round(meals.length / 7),
+        symptomFreeDays: 5, // Placeholder
+      });
         }
       }
     } catch (error) {
@@ -183,7 +183,7 @@ export default function Index() {
             </View>
             <View style={styles.statCard}>
               <Ionicons name="happy-outline" size={24} color="#FF9800" />
-              <Text style={styles.statNumber}>{dashboardStats.symptomFreedays}</Text>
+<Text style={styles.statNumber}>{dashboardStats.symptomFreeDays}</Text>
               <Text style={styles.statLabel}>Good Days</Text>
             </View>
           </View>
