@@ -338,7 +338,11 @@ async def get_meal_recommendation(
         )
     
     # Save recommendation to database
-    await db.meal_recommendations.insert_one(recommendation.dict())
+    recommendation_dict = recommendation.dict()
+    # Convert date to string for MongoDB serialization
+    if isinstance(recommendation_dict.get('date'), date):
+        recommendation_dict['date'] = recommendation_dict['date'].isoformat()
+    await db.meal_recommendations.insert_one(recommendation_dict)
     
     return recommendation
 
