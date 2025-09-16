@@ -362,7 +362,11 @@ async def track_food(tracking: FoodTrackingCreate, user_id: str = Depends(get_cu
         tracking_dict["date"] = date.today()
     
     tracking_obj = FoodTracking(user_id=user_id, **tracking_dict)
-    await db.food_tracking.insert_one(tracking_obj.dict())
+    tracking_dict_db = tracking_obj.dict()
+    # Convert date to string for MongoDB serialization
+    if isinstance(tracking_dict_db.get('date'), date):
+        tracking_dict_db['date'] = tracking_dict_db['date'].isoformat()
+    await db.food_tracking.insert_one(tracking_dict_db)
     
     return tracking_obj
 
