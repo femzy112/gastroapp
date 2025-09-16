@@ -280,12 +280,17 @@ async def get_meal_recommendation(
     
     if ai_recommendation:
         # Create meal recommendation from AI
+        # Ensure recipe is a string
+        recipe = ai_recommendation.get("recipe", "")
+        if isinstance(recipe, dict):
+            recipe = str(recipe)
+        
         recommendation = MealRecommendation(
             user_id=user_id,
             date=date.today(),
             meal_type=meal_type,
             foods=ai_recommendation.get("foods", []),
-            recipe=ai_recommendation.get("recipe", ""),
+            recipe=recipe,
             calories=ai_recommendation.get("calories", 0),
             gastritis_score=ai_recommendation.get("gastritis_score", 5),
             preparation_time=ai_recommendation.get("preparation_time", 30),
